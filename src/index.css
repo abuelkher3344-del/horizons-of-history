@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='heritage'] {
+  --bg-page: #faf6ee;
+  --bg-card: #ffffff;
+  --bg-elevated: #f4ecdc;
+  --bg-accent-soft: #ecfdf5;
+  --bg-highlight: #fef3c7;
+  --border-gold: #c89d3c;
+  --border-subtle: #e7dcc4;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --emerald: #065f46;
+  --emerald-hover: #047857;
+  --lapis: #1e3a8a;
+  --gold: #b45309;
+}
+
+[data-theme='sepia'] {
+  --bg-page: #f3e9d2;
+  --bg-card: #fbf5e6;
+  --bg-elevated: #eadbc0;
+  --bg-accent-soft: #e6efe8;
+  --bg-highlight: #f5dfae;
+  --border-gold: #b88b35;
+  --border-subtle: #dcc8a4;
+  --text-primary: #2c1e12;
+  --text-secondary: #4a3728;
+  --text-muted: #705845;
+  --emerald: #14532d;
+  --emerald-hover: #166534;
+  --lapis: #1e3a5f;
+  --gold: #9a4a0a;
+}
+
+[data-theme='night'] {
+  --bg-page: #0b131e;
+  --bg-card: #132030;
+  --bg-elevated: #1a2b40;
+  --bg-accent-soft: #102a29;
+  --bg-highlight: #2a2417;
+  --border-gold: #9b7a35;
+  --border-subtle: #23364d;
+  --text-primary: #e8eef5;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --emerald: #10b981;
+  --emerald-hover: #34d399;
+  --lapis: #60a5fa;
+  --gold: #e0a84b;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+.font-reading {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+/* Clean lightweight scrollbars */
+.app-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+.card-heritage {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-gold {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-gold);
+}
