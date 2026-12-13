@@ -4,7 +4,11 @@ dist
 *.log
 *.tsbuildinfo
 *.keystore
+*.jks
+*.p12
 signing-info.txt
 *.aab
 *.apk
+*.idsig
 twa-build
+security_keys/

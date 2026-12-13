@@ -1,4 +1,4 @@
-const CACHE_NAME = 'horizons-of-history-v1';
+const CACHE_NAME = 'horizons-of-history-v2';
 const BASE_PATH = '/horizons-of-history/';
 
 const CORE_ASSETS = [

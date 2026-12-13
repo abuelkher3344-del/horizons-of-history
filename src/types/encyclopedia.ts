@@ -84,6 +84,8 @@ export interface ReaderSettings {
   fontSize: number; // 16 - 26
   lineHeight: number; // 1.7 - 2.3
   speechRate: number; // 0.75 - 1.75
+  narratorProfileId?: string;
+  preferredVoiceName?: string;
 }
 
 export interface ReadingProgress {

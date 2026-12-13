@@ -95,6 +95,15 @@ body,
   border-radius: 9999px;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .card-heritage {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);

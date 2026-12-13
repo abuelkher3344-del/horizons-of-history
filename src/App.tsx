@@ -12,7 +12,7 @@ import {
   OfflineStatus,
   saveAllEntriesOffline,
 } from './utils/offlineDb';
-import { ArticleView } from './components/ArticleView';
+import { ArticleView, ReadingFlowMode } from './components/ArticleView';
 import { IndexView } from './components/IndexView';
 import { SearchView } from './components/SearchView';
 import { TopicIcon, UiIcon } from './components/Icons';
@@ -63,6 +63,7 @@ export default function App() {
   });
 
   const [activeTab, setActiveTab] = useState<TabMode>('home');
+  const [readingFlowMode, setReadingFlowMode] = useState<ReadingFlowMode>('chapter');
   const [activeEntryId, setActiveEntryId] = useState<string>(
     progress.lastEntryId || ALL_ENTRIES[0].id
   );
@@ -117,10 +118,26 @@ export default function App() {
     updateSettings({ theme: order[(idx + 1) % order.length] });
   }, [settings.theme, updateSettings]);
 
-  const openEntry = useCallback((id: string) => {
+  const openEntry = useCallback((id: string, mode?: ReadingFlowMode) => {
     if (!ENTRY_MAP[id]) return;
+    if (mode) {
+      setReadingFlowMode(mode);
+    }
     setActiveEntryId(id);
     setActiveTab('article');
+    setProgress((prev) => ({
+      ...prev,
+      lastEntryId: id,
+      updatedAt: Date.now(),
+      readEntryIds: prev.readEntryIds.includes(id)
+        ? prev.readEntryIds
+        : [...prev.readEntryIds, id],
+    }));
+  }, []);
+
+  const handleVisibleEntryChange = useCallback((id: string) => {
+    if (!ENTRY_MAP[id]) return;
+    setActiveEntryId(id);
     setProgress((prev) => ({
       ...prev,
       lastEntryId: id,
@@ -452,16 +469,26 @@ export default function App() {
                   <div className="flex flex-wrap gap-2.5 pt-1">
                     <button
                       type="button"
-                      onClick={() => openEntry(lastEntry.id)}
+                      onClick={() => openEntry(lastEntry.id, 'chapter')}
                       className="px-4 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-2"
                       style={{ backgroundColor: '#C89D3C', color: '#0F172A' }}
                     >
                       <UiIcon type="play" className="w-4 h-4" />
                       <span>
                         {progress.readEntryIds.length > 0
-                          ? `متابعة: ${lastEntry.title.split('—')[0].trim()}`
-                          : 'ابدأ القراءة من عام الجماعة'}
+                          ? `متابعة القراءة المتصلة: ${lastEntry.title.split('—')[0].trim()}`
+                          : 'ابدأ القراءة المتصلة من عام الجماعة'}
                       </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openEntry(ALL_ENTRIES[0].id, 'saga')}
+                      className="px-4 py-2.5 rounded-xl text-sm font-bold border border-white/30 flex items-center gap-2"
+                      style={{ backgroundColor: 'rgba(255,255,255,0.16)' }}
+                    >
+                      <TopicIcon name="scroll" className="w-4 h-4" />
+                      <span>السرد الكامل للموسوعة (52 موضوعاً)</span>
                     </button>
 
                     <button
@@ -670,9 +697,12 @@ export default function App() {
             <ArticleView
               entry={activeEntry}
               settings={settings}
-              isBookmarked={progress.bookmarkedIds.includes(activeEntry.id)}
+              flowMode={readingFlowMode}
+              onChangeFlowMode={setReadingFlowMode}
+              bookmarkedIds={progress.bookmarkedIds}
               onToggleBookmark={toggleBookmark}
               onSelectEntry={openEntry}
+              onVisibleEntryChange={handleVisibleEntryChange}
               onUpdateSettings={updateSettings}
               onSaveParagraphPosition={handleSaveParagraphPosition}
             />
