@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.horizonsofhistory",
+      "sha256_cert_fingerprints": [
+        "CD:2B:0F:40:EF:24:51:FB:0A:AF:93:7C:F2:D8:E3:82:2A:D4:79:1C:A1:24:BA:25:34:8F:14:9D:EF:79:AC:52"
+      ]
+    }
+  }
+]

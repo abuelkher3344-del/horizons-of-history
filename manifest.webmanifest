@@ -1,0 +1,42 @@
+{
+  "id": "/horizons-of-history/",
+  "name": "موسوعة آفاق التاريخ: الخلافات، الملوك، والأيوبيون",
+  "short_name": "آفاق التاريخ",
+  "description": "موسوعة تاريخية عربية شاملة وموثقة بالأدلة والمواثيق والوثائق، تبدأ من بعد علي بن أبي طالب رضي الله عنه حتى نهاية الدولة الأيوبية، مقروءة ومسموعة وتعمل أوفلاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/horizons-of-history/",
+  "scope": "/horizons-of-history/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FAF6EE",
+  "theme_color": "#065F46",
+  "categories": ["books", "education", "reference"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
